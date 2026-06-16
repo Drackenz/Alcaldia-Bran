@@ -1,0 +1,83 @@
+<Window
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    x:Class="Alcaldia_Bran.MainWindow"
+    x:CompileBindings="False">
+
+	<ScrollViewer>
+
+		<StackPanel Margin="20"
+                    Spacing="10">
+
+			<TextBlock Text="Reporte Ciudadano"
+                       FontSize="22"/>
+
+			<WrapPanel>
+
+				<ToggleButton Name="btnBaches"
+                              Content="Baches"/>
+
+				<ToggleButton Name="btnAlumbrado"
+                              Content="Alumbrado"/>
+
+				<ToggleButton Name="btnBasura"
+                              Content="Basura"/>
+
+				<ToggleButton Name="btnFugas"
+                              Content="Fugas"/>
+
+				<ToggleButton Name="btnParques"
+                              Content="Parques"/>
+
+				<ToggleButton Name="btnOtro"
+                              Content="Otro"/>
+
+			</WrapPanel>
+
+			<TextBox Text="{Binding Direccion}"
+                     Watermark="Dirección"/>
+
+			<Button Name="btnGPS"
+                    Content="Usar GPS"/>
+
+			<TextBox Name="txtOtro"
+                     Watermark="Especifique"
+                     IsVisible="{Binding MostrarOtro}"/>
+
+			<TextBlock Text="Severidad"/>
+
+			<Slider Minimum="1"
+                    Maximum="5"
+                    Value="{Binding Severidad}"/>
+
+			<TextBlock Text="{Binding Etiqueta}"/>
+
+			<Border BorderThickness="1"
+                    Height="100">
+
+				<TextBlock
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Text="Zona para fotos"/>
+			</Border>
+
+			<TextBox Text="{Binding Nombre}"
+                     Watermark="Nombre"/>
+
+			<TextBox Text="{Binding Telefono}"
+                     Watermark="Teléfono"/>
+
+			<ToggleSwitch
+		  IsChecked="{Binding RecibirSms}"/>
+
+			<TextBlock Text="Recibir SMS"
+					   Margin="10,0,0,0"/>
+
+			<Button Name="btnEnviar"
+                    Content="Enviar Reporte"/>
+
+		</StackPanel>
+
+	</ScrollViewer>
+
+</Window>
